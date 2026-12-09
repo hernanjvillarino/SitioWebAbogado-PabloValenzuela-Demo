@@ -101,11 +101,6 @@ form{display:grid;gap:14px;background:var(--bg);color:var(--ink);padding:clamp(2
 label{font-size:14px;font-weight:500;display:grid;gap:6px}
 input,select,textarea{font:16px Inter,sans-serif;padding:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:0;min-height:46px}
 .ok{display:none;color:var(--bor);font-weight:500}
-.portal{background:var(--stone)}
-.portal .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:center}
-.login{background:var(--bg);border:1px solid var(--line);padding:28px;display:grid;gap:12px}
-.login .file{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
-.login .file em{font-style:normal;color:var(--soft);white-space:nowrap}
 footer{background:#16181d;color:#cfc8c3;padding:40px max(5vw,16px);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
 .note{position:fixed;right:12px;bottom:12px;z-index:40;background:#16181d;color:#fff;font-size:13px;padding:6px 10px}
@@ -113,7 +108,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
 .js .rv{opacity:0;transform:translateY(48px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.portrait img{transform:none;transition:none}.hero .bg img,.hero .copy>*{animation:none}.photo{clip-path:none}.photo img{transform:none}.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.card{transform:none!important}}
-@media(max-width:860px){nav ul{display:none}.areas header,.card,.steps .wrap,.about .wrap,.contact .wrap,.portal .wrap{grid-template-columns:minmax(0,1fr)}.steps .intro{position:static}.card{position:relative;top:0}}
+@media(max-width:860px){nav ul{display:none}.areas header,.card,.steps .wrap,.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.steps .intro{position:static}.card{position:relative;top:0}}
 @media(max-width:600px){.photo{clip-path:none;height:420px}.photo img{object-position:62% 50%}.photo::after{background:linear-gradient(0deg,rgba(94,20,32,.9) 0%,rgba(94,20,32,.3) 55%,rgba(94,20,32,0) 80%)}nav .btn{display:none}.hero{padding-top:110px}.hero p{font-size:17px}}
 </style>
 </head>
@@ -122,7 +117,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
 <nav id="nav">
   <a class="logo" href="#inicio">Estudio Jurídico Valenzuela<small>y Asociados · Pilar</small></a>
   <ul><li><a href="#areas">Áreas</a></li><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#estudio">El estudio</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul>
-  <a class="btn" href="#portal">Portal de clientes</a>
+  <a class="btn" href="#contacto">Hacer una consulta</a>
 </nav>
 
 <header class="hero" id="inicio">
@@ -179,8 +174,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
     <div class="rv">
       <h2>Dr. Pablo Matías Valenzuela</h2>
       <p style="margin-top:20px;font-size:17px">Abogado con estudio en Pilar, provincia de Buenos Aires. Acompañamos a trabajadores y víctimas de accidentes en cada etapa del reclamo, con atención personal y trato directo.</p>
-      <p style="color:var(--soft)">Atendemos en Pilar y alrededores, con consultas presenciales o a distancia.</p>
-      <div class="facts"><div><b>Pilar</b><span>Atención presencial</span></div><div><b>WhatsApp</b><span>Respuesta en el día</span></div><div><b>Online</b><span>Seguimiento del expediente</span></div></div>
+      <p style="color:var(--soft)">Atendemos en Pilar y CABA, con consultas presenciales o a distancia.</p>
+      <div class="facts"><div><b>Pilar</b><span>Atención presencial</span></div><div><b>WhatsApp</b><span>Respuesta en el día</span></div><div><b>A distancia</b><span>Consultas por videollamada</span></div></div>
     </div>
   </div>
 </section>
@@ -213,17 +208,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
   </div>
 </section>
 
-<section class="band portal" id="portal">
-  <div class="wrap">
-    <div class="rv"><h2>Portal de clientes</h2><p style="margin-top:20px;font-size:17px">Próximamente cada cliente podrá ingresar con su usuario para ver el estado de su expediente y descargar su documentación.</p></div>
-    <div class="login rv" aria-label="Vista previa del portal">
-      <strong>Mi expediente</strong>
-      <div class="file"><span>Certificado médico.pdf</span><em>12 nov</em></div>
-      <div class="file"><span>Dictamen comisión médica.pdf</span><em>28 nov</em></div>
-      <div class="file"><span>Estado: audiencia fijada</span><em>15 dic</em></div>
-    </div>
-  </div>
-</section>
 
 <footer><div class="wrap"><span>Estudio Jurídico Valenzuela y Asoc. · <a href="https://www.google.com/maps/search/?api=1&amp;query=Pedro+Lagrave+684%2C+Pilar%2C+Buenos+Aires" target="_blank" rel="noopener">Pedro Lagrave 684, Pilar</a> · Lun a vie 9 a 17 h</span><span>11 3031-3907 · 11 3182-6193</span></div></footer>
 <a class="wa" href="https://wa.me/5491130313907" aria-label="WhatsApp 11 3031-3907"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .2-3.4-.7a11.6 11.6 0 0 1-4.6-4.1c-.4-.6-1-1.7-1-3s.7-1.9 1-2.2.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c0 .2.1.3 0 .5l-.4.6-.4.5c-.1.1-.3.3-.1.6a8 8 0 0 0 1.5 1.8 7 7 0 0 0 2.1 1.3c.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.2.4.2.5.4s0 .8-.3 1.1z"/></svg></a>
