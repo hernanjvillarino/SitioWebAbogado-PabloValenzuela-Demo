@@ -1,0 +1,25 @@
+# ─── Solo se usa si TODO el proyecto se sube dentro de public_html ───
+# (Opción B del LEEME). Redirige todo a la carpeta public/ y bloquea el
+# acceso directo a .env, vendor, storage, config, etc.
+
+Options -Indexes
+DirectorySlash Off
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Bloquear archivos ocultos, salvo .well-known (validación del SSL).
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
