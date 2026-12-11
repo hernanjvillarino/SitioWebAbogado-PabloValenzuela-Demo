@@ -31,3 +31,38 @@ No cambiar `APP_KEY`, `APP_DEBUG=false` ni `APP_ENV=production`.
 ## Importante
 - No borrar ni editar el `.htaccess` de la raíz ni los `.htaccess` dentro de las carpetas: son los que protegen los archivos privados.
 - El zip contiene la clave del sitio y, una vez cargada, la contraseña de mail: no compartirlo.
+
+## SEO: Google Search Console (una vez que el sitio esté online con https)
+
+Sirve para que Google indexe el sitio rápido y para ver con qué búsquedas lo encuentran.
+
+1. Entrar a [search.google.com/search-console](https://search.google.com/search-console) con la cuenta de Google del estudio.
+2. "Agregar propiedad" → tipo **Dominio** → escribir `estudiovalenzuela.com.ar`.
+3. Google muestra un registro **TXT** (empieza con `google-site-verification=...`). Copiarlo.
+4. En el panel de Donweb → DNS del dominio → **agregar registro**: Tipo `TXT`, Nombre `estudiovalenzuela.com.ar` (o `@`), Contenido: el texto copiado. **No borrar** el TXT existente `v=spf1 ...` (es el del mail).
+5. Volver a Search Console y tocar **Verificar** (si falla, esperar una hora y reintentar).
+6. Menú **Sitemaps** → escribir `sitemap.xml` → Enviar.
+7. Menú **Inspección de URLs** → pegar `https://www.estudiovalenzuela.com.ar/` → "Solicitar indexación".
+
+## SEO: Perfil de Empresa de Google (ficha en Google Maps)
+
+Es lo que más pesa en búsquedas locales como "abogado accidentes Pilar".
+
+1. Entrar a [business.google.com](https://business.google.com) con la cuenta del estudio → "Agregar empresa".
+2. Nombre: **Estudio Jurídico Valenzuela y Asoc.** (el nombre real, sin agregar palabras clave: Google lo penaliza).
+3. Categoría principal: **Abogado**. Secundarias: **Abogado laboralista**, **Abogado especializado en lesiones personales**.
+4. Dirección: Pedro Lagrave 684, Pilar. Zona de servicio: Pilar y Ciudad Autónoma de Buenos Aires.
+5. Teléfono 11 3031-3907, sitio web `https://www.estudiovalenzuela.com.ar`, horario lunes a viernes de 9 a 17.
+6. Verificar la ficha con el método que ofrezca Google (video, llamada o postal).
+7. Subir fotos (frente del estudio, oficina, el Dr. Valenzuela) y pedir reseñas a clientes satisfechos: es lo que más ayuda a aparecer arriba en el mapa.
+
+Los datos tienen que coincidir exactamente con los del sitio (nombre, dirección, teléfono, horario). Si alguno cambia, cambiarlo en los dos lados (`config/estudio.php` en el sitio).
+
+## SEO incluido en el sitio
+
+- Título y descripción pensados para búsquedas locales (Pilar y CABA).
+- Imagen y textos para compartir el link (WhatsApp, Facebook, LinkedIn, X): `assets/img/compartir.jpg`.
+- Datos estructurados para Google: estudio jurídico, abogado, dirección, teléfonos, horario, zona y preguntas frecuentes. Se pueden validar en [search.google.com/test/rich-results](https://search.google.com/test/rich-results).
+- `sitemap.xml` y `robots.txt` automáticos (usan la dirección de `APP_URL`).
+- URL canónica, un solo título principal (H1), textos alternativos en imágenes, imágenes WebP livianas y fuentes locales.
+- Los textos de título, descripción y preguntas frecuentes se editan en `config/estudio.php`.

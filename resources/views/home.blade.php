@@ -1,14 +1,24 @@
 @extends('layouts.app')
 
 @push('head')
+<meta name="geo.region" content="AR-B">
+<meta name="geo.placename" content="Pilar, Buenos Aires">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="{{ $estudio['nombre'] }}">
-<meta property="og:title" content="{{ $estudio['nombre'] }} · Indemnizaciones en Pilar">
-<meta property="og:description" content="Accidentes laborales, accidentes de tránsito y despidos. Atención en Pilar y CABA.">
-<meta property="og:url" content="{{ url('/') }}">
-<meta property="og:image" content="{{ asset('assets/img/foto.jpg') }}">
-<link rel="preload" href="{{ asset('assets/img/libros.jpg') }}" as="image">
+<meta property="og:title" content="{{ $estudio['seo']['titulo_compartir'] }}">
+<meta property="og:description" content="{{ $estudio['seo']['descripcion_compartir'] }}">
+<meta property="og:url" content="{{ url('/').'/' }}">
+<meta property="og:image" content="{{ asset('assets/img/compartir.jpg') }}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Estudio Jurídico Valenzuela: reclamamos la indemnización que le corresponde">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $estudio['seo']['titulo_compartir'] }}">
+<meta name="twitter:description" content="{{ $estudio['seo']['descripcion_compartir'] }}">
+<meta name="twitter:image" content="{{ asset('assets/img/compartir.jpg') }}">
+<link rel="preload" href="{{ asset('assets/img/libros.webp') }}" as="image" type="image/webp" fetchpriority="high">
 <script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
 @endpush
 
@@ -22,9 +32,10 @@
 </nav>
 
 <header class="hero" id="inicio">
-  <div class="bg" aria-hidden="true"><img id="bgimg" src="{{ asset('assets/img/libros.jpg') }}" alt="" fetchpriority="high"></div>
+  <div class="bg" aria-hidden="true"><picture><source srcset="{{ asset('assets/img/libros.webp') }}" type="image/webp"><img id="bgimg" src="{{ asset('assets/img/libros.jpg') }}" alt="" width="1344" height="756" fetchpriority="high"></picture></div>
   <div class="veil" aria-hidden="true"></div>
   <div class="copy" id="hcopy">
+    <p class="kicker">Abogados en Pilar y CABA · Accidentes y despidos</p>
     <h1>Reclamamos la indemnización que le corresponde</h1>
     <p>Somos un estudio especializado en el reclamo de indemnizaciones. Si sufrió un accidente laboral, de tránsito o recientemente fue despedido, podemos ayudarlo.</p>
     <div class="cta"><a class="btn fill" href="#contacto">Hacer una consulta</a><a class="btn" href="#areas">Ver áreas de práctica</a></div>
@@ -53,7 +64,7 @@
 </section>
 
 <figure class="photo" id="photo">
-  <img src="{{ asset('assets/img/foto.jpg') }}" alt="Abogado explicando un documento a un cliente que firma en el escritorio del estudio" width="1344" height="756" loading="lazy" decoding="async">
+  <picture><source srcset="{{ asset('assets/img/foto.webp') }}" type="image/webp"><img src="{{ asset('assets/img/foto.jpg') }}" alt="Abogado explicando un documento a un cliente que firma en el escritorio del estudio" width="1344" height="756" loading="lazy" decoding="async"></picture>
   <figcaption class="rv"><p>Le explicamos cada documento antes de que lo firme</p><span>Atención personal en el estudio de Pilar</span></figcaption>
 </figure>
 
@@ -71,7 +82,7 @@
 
 <section class="band about" id="estudio" aria-labelledby="t-estudio">
   <div class="wrap">
-    <div class="portrait rv"><img src="{{ asset('assets/img/abogado.jpg') }}" alt="{{ $estudio['abogado'] }} en su estudio" width="864" height="1152" loading="lazy" decoding="async"><span>{{ $estudio['abogado'] }}</span></div>
+    <div class="portrait rv"><picture><source srcset="{{ asset('assets/img/abogado.webp') }}" type="image/webp"><img src="{{ asset('assets/img/abogado.jpg') }}" alt="{{ $estudio['abogado'] }}, abogado en Pilar, en su estudio" width="864" height="1152" loading="lazy" decoding="async"></picture><span>{{ $estudio['abogado'] }}</span></div>
     <div class="rv">
       <h2 id="t-estudio">{{ $estudio['abogado'] }}</h2>
       @if (filled($estudio['matricula']))
@@ -87,10 +98,9 @@
 <section class="band faq" id="faq" aria-labelledby="t-faq">
   <div class="wrap">
     <h2 class="rv" id="t-faq">Preguntas frecuentes</h2>
-    <details class="rv"><summary>¿Cuánto cuesta la primera consulta?</summary><p>En la primera consulta conocemos su caso y le explicamos sus opciones. Antes de iniciar cualquier reclamo le informamos con claridad cómo se acuerdan los honorarios.</p></details>
-    <details class="rv"><summary>¿Qué hago si la ART rechazó mi accidente?</summary><p>El rechazo puede discutirse. Guarde la notificación y toda la documentación médica, y consúltenos lo antes posible porque hay plazos para actuar.</p></details>
-    <details class="rv"><summary>Me despidieron, ¿qué tengo que firmar?</summary><p>No firme nada sin asesorarse. Antes de responder un telegrama o aceptar una liquidación, revisemos juntos si los montos son correctos.</p></details>
-    <details class="rv"><summary>¿Tengo que viajar al estudio?</summary><p>No es necesario. Podemos avanzar por WhatsApp, videollamada y correo electrónico, y coordinar una reunión presencial en Pilar cuando haga falta.</p></details>
+    @foreach ($estudio['faq'] as [$pregunta, $respuesta])
+    <details class="rv"><summary>{{ $pregunta }}</summary><p>{{ $respuesta }}</p></details>
+    @endforeach
   </div>
 </section>
 

@@ -44,6 +44,22 @@ return [
         'Otro',
     ],
 
+    // Textos para buscadores y para cuando se comparte el link (WhatsApp, Facebook).
+    'seo' => [
+        'titulo' => 'Abogados en Pilar: accidentes laborales, de tránsito y despidos | Estudio Valenzuela',
+        'descripcion' => 'Reclamamos su indemnización por accidente laboral (ART), de tránsito o despido. Estudio jurídico en Pilar con atención en Pilar y CABA. Consulte por WhatsApp.',
+        'titulo_compartir' => 'Estudio Jurídico Valenzuela · Abogados en Pilar',
+        'descripcion_compartir' => 'Accidentes laborales, de tránsito y despidos. Le explicamos sus opciones con claridad. Atención en Pilar y CABA.',
+    ],
+
+    // Preguntas frecuentes (se muestran en la página y se informan a Google).
+    'faq' => [
+        ['¿Cuánto cuesta la primera consulta?', 'En la primera consulta conocemos su caso y le explicamos sus opciones. Antes de iniciar cualquier reclamo le informamos con claridad cómo se acuerdan los honorarios.'],
+        ['¿Qué hago si la ART rechazó mi accidente?', 'El rechazo puede discutirse. Guarde la notificación y toda la documentación médica, y consúltenos lo antes posible porque hay plazos para actuar.'],
+        ['Me despidieron, ¿qué tengo que firmar?', 'No firme nada sin asesorarse. Antes de responder un telegrama o aceptar una liquidación, revisemos juntos si los montos son correctos.'],
+        ['¿Tengo que viajar al estudio?', 'No es necesario. Podemos avanzar por WhatsApp, videollamada y correo electrónico, y coordinar una reunión presencial en Pilar cuando haga falta.'],
+    ],
+
     // Tiempo mínimo (segundos) entre que se carga la página y se envía el
     // formulario. Los robots suelen enviar en menos de 1 segundo.
     'tiempo_minimo_formulario' => 3,

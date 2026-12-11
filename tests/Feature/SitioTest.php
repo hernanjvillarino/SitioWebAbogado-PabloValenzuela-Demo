@@ -97,6 +97,21 @@ class SitioTest extends TestCase
         $this->postJson('/contacto', $this->datos())->assertStatus(429);
     }
 
+    public function test_seo_basico(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertStringContainsString('<title>Abogados en Pilar', $html);
+        $this->assertStringContainsString('<link rel="canonical" href="'.url('/').'/">', $html);
+        $this->assertStringContainsString('og:image" content="'.url('/').'/assets/img/compartir.jpg', $html);
+        $this->assertSame(1, substr_count($html, '<h1'));
+        preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
+        $json = json_decode($m[1], true, 512, JSON_THROW_ON_ERROR);
+        $this->assertSame('FAQPage', end($json['@graph'])['@type']);
+
+        $this->get('/robots.txt')->assertOk()->assertSee('Sitemap: '.url('/sitemap.xml'));
+        $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
+    }
+
     public function test_pagina_404_propia(): void
     {
         $this->get('/no-existe')->assertNotFound()->assertSee('Página no encontrada');

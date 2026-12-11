@@ -32,7 +32,7 @@ Sitio en PHP + Laravel 13, listo para hosting compartido de Donweb (no hace falt
    Si el descompresor creó `public_html` dentro de otra carpeta, mueva el contenido de esa `public_html` a la `public_html` real.
 4. Verificar que los archivos ocultos se hayan subido: `public_html/.htaccess` y `estudio-valenzuela/.env` (en el Administrador de archivos, activar "mostrar archivos ocultos").
 5. Permisos: las carpetas `estudio-valenzuela/storage` y `estudio-valenzuela/bootstrap/cache` (con todo su contenido) deben poder escribirse: **755** para carpetas y **644** para archivos. El `.env` puede quedar en **600** o **640**.
-6. Configurar el mail (ver abajo) y abrir el sitio.
+6. Configurar el mail (ver abajo) y abrir el sitio. Después, seguir los pasos de SEO del final.
 
 ## Instalación (Opción B, solo si no puede escribir fuera de public_html)
 
@@ -81,3 +81,38 @@ Teléfonos, dirección, horario y tipos de caso se editan en `estudio-valenzuela
 ## Actualizar el sitio más adelante
 
 Reemplazar los archivos modificados por FTP. Si cambia CSS o JS, el sitio fuerza la descarga de la versión nueva automáticamente. Si cambia algo en `config/` o `.env`, no hace falta hacer nada más (no se usa caché de configuración).
+
+## SEO: Google Search Console (una vez que el sitio esté online con https)
+
+Sirve para que Google indexe el sitio rápido y para ver con qué búsquedas lo encuentran.
+
+1. Entrar a [search.google.com/search-console](https://search.google.com/search-console) con la cuenta de Google del estudio.
+2. "Agregar propiedad" → tipo **Dominio** → escribir `estudiovalenzuela.com.ar`.
+3. Google muestra un registro **TXT** (empieza con `google-site-verification=...`). Copiarlo.
+4. En el panel de Donweb → DNS del dominio → **agregar registro**: Tipo `TXT`, Nombre `estudiovalenzuela.com.ar` (o `@`), Contenido: el texto copiado. **No borrar** el TXT existente `v=spf1 ...` (es el del mail).
+5. Volver a Search Console y tocar **Verificar** (si falla, esperar una hora y reintentar).
+6. Menú **Sitemaps** → escribir `sitemap.xml` → Enviar.
+7. Menú **Inspección de URLs** → pegar `https://www.estudiovalenzuela.com.ar/` → "Solicitar indexación".
+
+## SEO: Perfil de Empresa de Google (ficha en Google Maps)
+
+Es lo que más pesa en búsquedas locales como "abogado accidentes Pilar".
+
+1. Entrar a [business.google.com](https://business.google.com) con la cuenta del estudio → "Agregar empresa".
+2. Nombre: **Estudio Jurídico Valenzuela y Asoc.** (el nombre real, sin agregar palabras clave: Google lo penaliza).
+3. Categoría principal: **Abogado**. Secundarias: **Abogado laboralista**, **Abogado especializado en lesiones personales**.
+4. Dirección: Pedro Lagrave 684, Pilar. Zona de servicio: Pilar y Ciudad Autónoma de Buenos Aires.
+5. Teléfono 11 3031-3907, sitio web `https://www.estudiovalenzuela.com.ar`, horario lunes a viernes de 9 a 17.
+6. Verificar la ficha con el método que ofrezca Google (video, llamada o postal).
+7. Subir fotos (frente del estudio, oficina, el Dr. Valenzuela) y pedir reseñas a clientes satisfechos: es lo que más ayuda a aparecer arriba en el mapa.
+
+Los datos tienen que coincidir exactamente con los del sitio (nombre, dirección, teléfono, horario). Si alguno cambia, cambiarlo en los dos lados (`config/estudio.php` en el sitio).
+
+## SEO incluido en el sitio
+
+- Título y descripción pensados para búsquedas locales (Pilar y CABA).
+- Imagen y textos para compartir el link (WhatsApp, Facebook, LinkedIn, X): `assets/img/compartir.jpg`.
+- Datos estructurados para Google: estudio jurídico, abogado, dirección, teléfonos, horario, zona y preguntas frecuentes. Se pueden validar en [search.google.com/test/rich-results](https://search.google.com/test/rich-results).
+- `sitemap.xml` y `robots.txt` automáticos (usan la dirección de `APP_URL`).
+- URL canónica, un solo título principal (H1), textos alternativos en imágenes, imágenes WebP livianas y fuentes locales.
+- Los textos de título, descripción y preguntas frecuentes se editan en `config/estudio.php`.

@@ -30,20 +30,25 @@ class ContactoController extends Controller
     }
 
     /**
-     * Datos estructurados (schema.org) para que Google muestre la ficha del estudio.
+     * Datos estructurados (schema.org) para que Google entienda quién es el
+     * estudio, dónde está, cómo contactarlo y qué temas atiende.
      */
     private function datosEstructurados(): array
     {
         $e = config('estudio');
+        $home = url('/').'/';
 
-        return array_filter([
-            '@context' => 'https://schema.org',
-            '@type' => 'LegalService',
+        $estudio = array_filter([
+            '@type' => ['LegalService', 'LocalBusiness'],
+            '@id' => $home.'#estudio',
             'name' => $e['nombre'],
-            'url' => url('/'),
-            'image' => asset('assets/img/foto.jpg'),
+            'alternateName' => 'Estudio Valenzuela',
+            'description' => $e['seo']['descripcion'],
+            'url' => $home,
+            'image' => asset('assets/img/compartir.jpg'),
+            'logo' => asset('apple-touch-icon.png'),
             'email' => $e['email'],
-            'telephone' => array_map(fn ($t) => '+'.$t['whatsapp'], $e['telefonos']),
+            'telephone' => '+'.$e['telefonos'][0]['whatsapp'],
             'address' => array_filter([
                 '@type' => 'PostalAddress',
                 'streetAddress' => $e['direccion']['calle'],
@@ -52,10 +57,69 @@ class ContactoController extends Controller
                 'postalCode' => $e['direccion']['cp'] ?: null,
                 'addressCountry' => 'AR',
             ]),
-            'openingHours' => 'Mo-Fr 09:00-17:00',
-            'areaServed' => ['Pilar', 'Ciudad Autónoma de Buenos Aires'],
-            'founder' => ['@type' => 'Person', 'name' => $e['abogado']],
+            'hasMap' => $e['direccion']['maps'],
+            'openingHoursSpecification' => [[
+                '@type' => 'OpeningHoursSpecification',
+                'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+                'opens' => '09:00',
+                'closes' => '17:00',
+            ]],
+            'areaServed' => [
+                ['@type' => 'City', 'name' => 'Pilar, Buenos Aires'],
+                ['@type' => 'City', 'name' => 'Ciudad Autónoma de Buenos Aires'],
+            ],
+            'contactPoint' => array_map(fn ($t) => [
+                '@type' => 'ContactPoint',
+                'telephone' => '+'.$t['whatsapp'],
+                'contactType' => 'customer service',
+                'availableLanguage' => 'es',
+            ], $e['telefonos']),
+            'knowsAbout' => ['Accidentes laborales', 'Reclamos a ART', 'Accidentes de tránsito', 'Despidos', 'Indemnizaciones', 'Derecho laboral'],
+            'hasOfferCatalog' => [
+                '@type' => 'OfferCatalog',
+                'name' => 'Áreas de práctica',
+                'itemListElement' => array_map(fn ($area) => [
+                    '@type' => 'Offer',
+                    'itemOffered' => ['@type' => 'Service', 'name' => $area],
+                ], ['Accidentes laborales', 'Accidentes de tránsito', 'Despidos']),
+            ],
+            'founder' => ['@id' => $home.'#abogado'],
         ]);
+
+        $abogado = array_filter([
+            '@type' => 'Person',
+            '@id' => $home.'#abogado',
+            'name' => $e['abogado'],
+            'jobTitle' => 'Abogado',
+            'image' => asset('assets/img/abogado.jpg'),
+            'worksFor' => ['@id' => $home.'#estudio'],
+            'identifier' => filled($e['matricula']) ? 'Matrícula '.$e['matricula'] : null,
+        ]);
+
+        return [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'WebSite',
+                    '@id' => $home.'#sitio',
+                    'name' => $e['nombre'],
+                    'url' => $home,
+                    'inLanguage' => 'es-AR',
+                    'publisher' => ['@id' => $home.'#estudio'],
+                ],
+                $estudio,
+                $abogado,
+                [
+                    '@type' => 'FAQPage',
+                    '@id' => $home.'#preguntas',
+                    'mainEntity' => array_map(fn ($qa) => [
+                        '@type' => 'Question',
+                        'name' => $qa[0],
+                        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $qa[1]],
+                    ], $e['faq']),
+                ],
+            ],
+        ];
     }
 
     public function enviar(ContactoRequest $request): JsonResponse|RedirectResponse
