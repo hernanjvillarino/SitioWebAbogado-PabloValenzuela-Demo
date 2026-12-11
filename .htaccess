@@ -1,25 +1,31 @@
-# ─── Solo se usa si TODO el proyecto se sube dentro de public_html ───
-# (Opción B del LEEME). Redirige todo a la carpeta public/ y bloquea el
-# acceso directo a .env, vendor, storage, config, etc.
+# ─── Estudio Jurídico Valenzuela · .htaccess de la raíz de public_html ───
+# Todo el proyecto está dentro de public_html. Este archivo envía todas las
+# visitas a la carpeta public/ y bloquea el acceso a .env, vendor, storage,
+# config, etc. NO BORRAR NI MODIFICAR.
+# (Sin IfModule a propósito: si faltara mod_rewrite el sitio da error 500
+#  en lugar de dejar archivos privados a la vista.)
 
 Options -Indexes
 DirectorySlash Off
 ServerSignature Off
 
-<IfModule mod_rewrite.c>
-    RewriteEngine On
+RewriteEngine On
 
-    RewriteCond %{HTTPS} !=on
-    RewriteCond %{HTTP:X-Forwarded-Proto} !https
-    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Forzar HTTPS (requiere el certificado SSL activo).
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-    # Bloquear archivos ocultos, salvo .well-known (validación del SSL).
-    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+# Bloquear archivos ocultos (.env, .git...), salvo .well-known (validación del SSL).
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
 
-    RewriteCond %{REQUEST_URI} !^/public/
-    RewriteRule ^(.*)$ public/$1 [L]
-</IfModule>
+# Todo lo demás se sirve desde public/.
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]
 
 <FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^(artisan|composer\.(json|lock))$">
     Require all denied
 </FilesMatch>
